@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FONORA — Find the type. Feel the character.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdfbf7;--paper:#fffefa;--ink:#28252b;--muted:#77717b;--line:#e9e3e6;--lav:#c9b8ff;--pink:#f7d7e9;--sand:#e9ddd5;--soft:#f5f0f5;--shadow:0 18px 55px rgba(48,36,55,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans','IBM Plex Sans Thai',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 28px}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(253,251,247,.92);backdrop-filter:blur(14px);z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{font:800 25px Sora,sans-serif;letter-spacing:-1.6px;text-decoration:none;color:var(--ink)}.brand span{color:#9d83e5}.navlinks{display:flex;gap:28px;align-items:center}.navlinks a{font-size:13px;text-decoration:none;color:#514b55}.navlinks a:hover{color:#8d70dc}.navright{display:flex;gap:10px;align-items:center}.pillbtn,.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 16px;font-size:12px;color:var(--ink)}.pillbtn.dark{background:var(--ink);color:white;border-color:var(--ink)}.iconbtn{width:38px;height:38px;padding:0;font-size:16px}.hero{padding:72px 0 42px;display:grid;grid-template-columns:1.12fr .88fr;gap:35px;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d75ca;font-weight:700}.hero h1{font:700 clamp(42px,6vw,70px)/1.05 Sora,sans-serif;letter-spacing:-3.8px;margin:18px 0 16px;max-width:650px}.hero h1 em{font-style:normal;color:#a48ce5}.hero p{font-size:16px;color:var(--muted);line-height:1.7;max-width:510px;margin:0 0 26px}.searchbox{background:white;border:1px solid #e6dfe8;border-radius:18px;padding:8px;display:flex;box-shadow:var(--shadow);max-width:650px}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px 14px;font-size:14px;background:transparent}.searchbox button{border:0;background:var(--ink);color:white;border-radius:12px;padding:0 23px;font-size:13px}.hero-note{font-size:11px;color:#948d98;margin:12px 0 0 4px}.hero-art{min-height:315px;border-radius:30px;background:radial-gradient(circle at 70% 20%,#e6dcff 0 18%,transparent 19%),linear-gradient(140deg,#f6e8f0,#f0eaff 65%,#e8def9);position:relative;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between}.orbit{position:absolute;width:330px;height:150px;border:2px solid rgba(151,124,215,.48);border-radius:50%;transform:rotate(-28deg);right:-20px;top:60px}.orb2{position:absolute;width:250px;height:105px;border:1px solid rgba(255,255,255,.85);border-radius:50%;transform:rotate(25deg);right:10px;top:80px}.artwords{position:relative;z-index:1;font-family:Sora,sans-serif;font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-1.7px}.artwords small{display:block;font:500 12px 'DM Sans';letter-spacing:1px;margin-top:12px;color:#756b80}.glyphs{position:relative;z-index:1;display:flex;gap:12px;align-items:end;justify-content:flex-end}.glyph{width:74px;height:78px;border-radius:18px;background:rgba(255,255,255,.72);display:grid;place-items:center;font-size:31px;box-shadow:0 8px 25px #9b83bd22}.glyph:nth-child(2){height:94px}.glyph:nth-child(3){height:68px}
+.languages{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 38px}.lang{border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 15px;font-size:12px;color:#615b65}.lang.active,.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:24px 0 18px}.sectionhead h2{font:600 23px Sora,sans-serif;letter-spacing:-.8px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:7px 0 0}.textlink{font-size:12px;color:#8b70d2;text-decoration:none}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.select{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;color:#5d5661;font-size:12px}.fontgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fontcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.2s;min-width:0}.fontcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7c9f5}.cardtop{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;padding:5px 9px;border-radius:99px;background:#f1ebff;color:#8066c1}.tag.commercial{background:#f9eaf1;color:#a45d7d}.heart{border:0;background:none;font-size:19px;color:#aaa}.heart.saved{color:#d8759e}.sample{height:115px;display:flex;align-items:center;justify-content:center;font-size:48px;letter-spacing:-2px;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);margin:10px 0 13px}.fontname{font-weight:700;font-size:14px}.fontmeta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}.fontcard .view{border:0;background:none;padding:13px 0 0;color:#8066c1;font-size:11px}.previewpanel{margin:58px 0;background:#f3edf6;border:1px solid #e7ddeb;border-radius:24px;padding:28px;display:grid;grid-template-columns:.75fr 1.25fr;gap:30px;align-items:center}.previewpanel h2{font:600 23px Sora;margin:0 0 9px}.previewpanel p{font-size:12px;color:var(--muted);line-height:1.6}.previewcontrols{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.previewcontrols input{border:1px solid #e1d8e7;border-radius:10px;padding:10px 12px;background:white;min-width:0;flex:1}.previewcontrols select{border:1px solid #e1d8e7;border-radius:10px;padding:10px;background:white}.livepreview{background:white;border-radius:18px;padding:25px;min-height:145px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.livepreview .live{font-size:38px;line-height:1.4;overflow-wrap:anywhere}.livepreview small{font-size:10px;color:#aaa;margin-top:12px}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 65px}.feature{border:1px solid var(--line);background:white;border-radius:17px;padding:20px}.feature .ico{width:38px;height:38px;background:#f0eaff;border-radius:12px;display:grid;place-items:center;font-size:18px;margin-bottom:15px}.feature h3{font-size:14px;margin:0 0 7px}.feature p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#89828d;font-size:11px;display:flex;justify-content:space-between;gap:20px}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.modalback{position:fixed;inset:0;background:#211a2b66;display:none;place-items:center;padding:20px;z-index:30}.modalback.show{display:grid}.modal{width:min(520px,100%);background:var(--paper);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h3{font:600 22px Sora;margin:0}.close{border:0;background:none;font-size:22px}.modalSample{font-size:40px;text-align:center;padding:35px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.modal p{font-size:12px;color:var(--muted);line-height:1.7}.modal .pillbtn{margin-top:8px}
+@media(max-width:850px){.navlinks{gap:13px}.hero{grid-template-columns:1fr;padding-top:52px}.hero-art{min-height:260px}.fontgrid{grid-template-columns:repeat(2,1fr)}.previewpanel{grid-template-columns:1fr}.featuregrid{grid-template-columns:1fr 1fr}}
+@media(max-width:590px){.wrap{padding:0 17px}.topbar{height:66px}.navlinks{display:none}.brand{font-size:22px}.navright .pillbtn{padding:9px 12px}.hero{padding:43px 0 28px;gap:23px}.hero h1{font-size:43px;letter-spacing:-2.5px}.hero p{font-size:14px}.hero-art{min-height:220px;padding:22px}.artwords{font-size:29px}.glyph{width:58px;height:60px;font-size:25px}.glyph:nth-child(2){height:72px}.fontgrid{grid-template-columns:1fr}.sample{height:100px}.sectionhead h2{font-size:19px}.previewpanel{padding:19px;margin:42px 0}.livepreview .live{font-size:29px}.featuregrid{grid-template-columns:1fr}.footer{flex-direction:column}.languages{margin-bottom:28px}.favorites-list{grid-template-columns:1fr}.matched-fonts{grid-template-columns:1fr}}
+
+:root[data-theme="dark"]{--cream:#17151b;--paper:#211e27;--ink:#f4eff8;--muted:#b7adbf;--line:#393341;--lav:#a990ef;--pink:#503b50;--sand:#403640;--soft:#292431;--shadow:0 18px 55px rgba(0,0,0,.28)}
+:root[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
+:root[data-theme="dark"] .topbar{background:rgba(23,21,27,.92)}
+:root[data-theme="dark"] .navlinks a,:root[data-theme="dark"] .lang{color:var(--muted)}
+:root[data-theme="dark"] .pillbtn,:root[data-theme="dark"] .iconbtn,:root[data-theme="dark"] .select,:root[data-theme="dark"] .searchbox,:root[data-theme="dark"] .previewcontrols input,:root[data-theme="dark"] .previewcontrols select{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .searchbox input{color:var(--ink)}
+:root[data-theme="dark"] .previewpanel{background:#292332;border-color:#40364b}
+:root[data-theme="dark"] .livepreview,:root[data-theme="dark"] .feature,:root[data-theme="dark"] .fontcard{background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .modal{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .modal p{color:var(--muted)}
+:root[data-theme="dark"] .lang.active{background:#eee6ff;color:#292332}
+:root[data-theme="dark"] .sample{border-color:var(--line)}
+:root[data-theme="dark"] .imagefinder{background:linear-gradient(135deg,#292332,#30283b);border-color:#453a53}
+:root[data-theme="dark"] .uploadzone{background:#211e27;border-color:#55496a}
+:root[data-theme="dark"] .finder-input{background:#211e27;color:var(--ink);border-color:var(--line)}
+.langselect{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:9px 12px;font-size:12px}
+.imagefinder{margin:4px 0 50px;padding:28px;border:1px solid #e7ddeb;border-radius:24px;background:linear-gradient(135deg,#f7eff5,#f0eaff 70%,#eee9fb)}
+.favorites-modal{width:min(700px,100%)}
+.favorites-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.favorite-row{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--paper)}
+.favorite-row strong{display:block;font-size:13px}.favorite-row small{display:block;color:var(--muted);margin-top:4px}
+.favorite-row button{border:0;background:none;color:#d8759e;font-size:18px}
+.imageactions{display:none;gap:8px;margin-top:9px}.imageactions.show{display:flex}
+.imageactions button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px;font-size:11px}
+.matched-fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.matched-font{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px;text-align:left;color:var(--ink)}
+.matched-font strong{display:block;font-size:12px}.matched-font span{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.finder-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:25px;align-items:center}
+.finder-copy h2{font:600 23px Sora,sans-serif;letter-spacing:-.8px;margin:8px 0}
+.finder-copy p{font-size:12px;line-height:1.7;color:var(--muted);max-width:480px}
+.uploadzone{border:1.5px dashed #b8a7d9;border-radius:18px;background:rgba(255,255,255,.72);padding:20px;text-align:center;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.2s}
+.uploadzone.dragover{border-color:#8e70d7;background:#eee7ff}
+.uploadzone .uploadicon{font-size:34px;color:#9276d4}
+.uploadzone strong{font-size:14px}.uploadzone small{font-size:11px;color:var(--muted)}
+.uploadzone img{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px}
+.finder-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.finder-input{min-width:0;width:100%;padding:11px 12px;border:1px solid #e1d8e7;border-radius:10px;background:white;color:#342e39;font-size:12px}
+.finder-action{grid-column:1/-1;border:0;background:var(--ink);color:var(--cream);border-radius:11px;padding:12px 18px;font-size:12px}
+.finder-note{font-size:10px!important;margin:12px 0 0!important}
+.finder-status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+@media(max-width:850px){.finder-layout{grid-template-columns:1fr}}
+@media(max-width:590px){.imagefinder{padding:19px}.finder-controls{grid-template-columns:1fr}.finder-action{grid-column:auto}.langselect{max-width:92px;padding:8px 7px}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home">FON<span>O</span>RA</a><nav class="navlinks"><a href="#explore" data-i18n="explore">Explore</a><a href="#imagefinder" data-i18n="imageFinder">Image Finder</a><a href="#preview" data-i18n="fontPreview">Font Preview</a><a href="#features" data-i18n="features">Features</a></nav><div class="navright"><select class="langselect" id="uiLanguage" aria-label="Interface language"><option value="en">EN</option><option value="th">ไทย</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-CN">中文</option></select><button class="iconbtn" id="favoritesBtn" aria-label="View favourites" title="View favourites">♡</button><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="pillbtn dark" id="signIn" data-i18n="signin">Sign in</button></div></div></header>
+<main class="wrap" id="home">
+<section class="hero"><div><div class="eyebrow">MULTILINGUAL FONT DISCOVERY</div><h1>Find the type.<br>Feel the <em>character.</em></h1><p>Discover typefaces across five writing systems, including Latin/English. Search, explore and preview fonts for the words you want to bring to life.</p><div class="searchbox"><input id="searchInput" placeholder="Search fonts, designers or type something…" aria-label="Search fonts"><button id="searchBtn">Search ↗</button></div><div class="hero-note">Search by font name or try a word in your language.</div></div><div class="hero-art"><div class="orbit"></div><div class="orb2"></div><div class="artwords">Aa あ<br>가나다<br><span style="color:#9479d5">กขค 中文</span><small>ONE SEARCH. FIVE WRITING SYSTEMS.</small></div><div class="glyphs"><div class="glyph">あ</div><div class="glyph">ก</div><div class="glyph">가</div></div></div></section>
+<section class="imagefinder" id="imagefinder"><div class="finder-layout">
+<div class="finder-copy"><div class="eyebrow" data-i18n="imageEyebrow">IDENTIFY A FONT FROM AN IMAGE</div><h2 data-i18n="imageTitle">See a typeface you love?</h2><p data-i18n="imageDesc">Upload an image containing text. FONORA will prepare it for font identification, then let you confirm the characters and writing system.</p><p class="finder-note" data-i18n="imageTip">Tip: use one clear line of text, high contrast, and avoid tilted or blurry images.</p></div>
+<div><label class="uploadzone" id="uploadZone" for="fontImage"><span class="uploadicon" id="uploadIcon">↥</span><strong data-i18n="uploadTitle">Drop an image here or browse files</strong><small data-i18n="uploadSub">PNG, JPG, WEBP · one text style per image</small><img id="imagePreview" alt="Uploaded text sample preview" hidden></label>
+<input id="fontImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="imageactions" id="imageActions"><button type="button" id="changeImage">Change image</button><button type="button" id="removeImage">Remove image</button></div>
+<div class="finder-controls"><input class="finder-input" id="detectedText" placeholder="Type the characters you can read…" aria-label="Text in uploaded image"><select class="finder-input" id="imageScript" aria-label="Writing system"><option value="auto">Detect writing system</option><option value="Thai">Thai</option><option value="Korean">Korean</option><option value="Chinese">Chinese</option><option value="Japanese">Japanese</option><option value="Latin">Latin</option></select><button class="finder-action" id="prepareImage" data-i18n="prepareImage">Prepare image ↗</button></div><div class="finder-status" id="finderStatus" aria-live="polite"></div><div class="matched-fonts" id="matchedFonts" hidden></div></div>
+</div></section>
+<section id="explore"><div class="sectionhead"><div><div class="eyebrow">EXPLORE THE COLLECTION</div><h2>Find your typeface</h2><p>A growing collection for every language and creative direction.</p></div><a class="textlink" href="#explore" id="clearFilters">Clear filters ↗</a></div>
+<div class="languages" id="languages"><button class="lang active" data-lang="all">✳ All languages</button><button class="lang" data-lang="Thai">ไทย · Thai</button><button class="lang" data-lang="Korean">한국어 · Korean</button><button class="lang" data-lang="Chinese">中文 · Chinese</button><button class="lang" data-lang="Japanese">日本語 · Japanese</button><button class="lang" data-lang="Latin">Latin / English</button></div>
+<div class="toolbar"><select class="select" id="licenseFilter"><option value="all">All licenses</option><option value="Free">Free</option><option value="Commercial">Commercial</option></select><select class="select" id="styleFilter"><option value="all">All styles</option><option>Sans Serif</option><option>Serif</option><option>Rounded</option><option>Display</option></select><select class="select" id="sortFilter"><option value="featured">Sort: Featured</option><option value="az">Name: A–Z</option></select></div>
+<div class="fontgrid" id="fontGrid"></div></section>
+<section class="previewpanel" id="preview"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Preview your words.</h2><p>Try a phrase, switch writing systems and see how a typeface feels before you choose it.</p><div class="previewcontrols"><input id="previewText" value="The quick brown fox · สวัสดี · 안녕하세요" aria-label="Preview text"><select id="previewFont"><option value="Sora">Sora</option><option value="IBM Plex Sans Thai">IBM Plex Sans Thai</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Noto Sans SC">Noto Sans SC</option><option value="Noto Sans JP">Noto Sans JP</option></select></div></div><div class="livepreview"><div class="live" id="liveText">The quick brown fox · สวัสดี · 안녕하세요</div><small>LIVE PREVIEW · DISPLAY MAY VARY BY GLYPH COVERAGE</small></div></section>
+<section id="features"><div class="sectionhead"><div><div class="eyebrow">MADE FOR CURIOSITY</div><h2>More than a font list.</h2><p>Tools to help you discover the right typeface for every project.</p></div></div><div class="featuregrid"><article class="feature"><div class="ico">⌕</div><h3>Search across scripts</h3><p>Explore Thai, Korean, Chinese, Japanese and Latin/English typefaces in one place.</p></article><article class="feature"><div class="ico">Aa</div><h3>Live font preview</h3><p>Test your own words and compare how different typefaces feel.</p></article><article class="feature"><div class="ico">♡</div><h3>Save your favourites</h3><p>Keep a shortlist of typefaces in this browser and revisit it anytime.</p></article></div></section>
+</main>
+<footer class="wrap footer"><div><a class="brand" href="#home">FON<span>O</span>RA</a><div style="margin-top:8px">Every Letter Has a Story.</div></div><div>Font discovery concept · catalogue entries require source and license verification</div><div>© 2026 FONORA</div></footer>
+<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h3 id="modalName">Font details</h3><button class="close" id="modalClose">×</button></div><div class="modalSample" id="modalSample">Aa あ</div><p id="modalInfo"></p><p><strong>Important:</strong> Catalogue entries require source and license verification. Image-matching AI is not connected yet.</p><button class="pillbtn" id="modalOk">Got it</button></div></div>
+<div class="modalback" id="favoritesBack"><div class="modal favorites-modal"><div class="modalhead"><h3 id="favoritesTitle">Your favourite fonts</h3><button class="close" id="favoritesClose" aria-label="Close favourites">×</button></div><div class="favorites-list" id="favoritesList"></div></div></div>
+<script>
+const fonts=[
+{name:'Sora',family:'Sora',lang:'Japanese',style:'Sans Serif',license:'Free',foundry:'Soratype',sample:'Aa あいう',desc:'A contemporary geometric sans with a crisp, friendly personality. Demo listing; verify exact script coverage.'},
+{name:'IBM Plex Sans Thai',family:'IBM Plex Sans Thai',lang:'Thai',style:'Sans Serif',license:'Free',foundry:'IBM',sample:'กขค ฅฆง',desc:'A Thai sans-serif family designed as part of the IBM Plex type system.'},
+{name:'Noto Sans KR',family:'Noto Sans KR',lang:'Korean',style:'Sans Serif',license:'Free',foundry:'Google',sample:'가나다 안녕',desc:'A versatile Korean sans-serif family from the Noto project.'},
+{name:'Noto Sans SC',family:'Noto Sans SC',lang:'Chinese',style:'Sans Serif',license:'Free',foundry:'Google',sample:'中文字体你好',desc:'A simplified Chinese sans-serif family from the Noto project.'},
+{name:'Noto Sans JP',family:'Noto Sans JP',lang:'Japanese',style:'Sans Serif',license:'Free',foundry:'Google',sample:'日本語 あいう',desc:'A Japanese sans-serif family from the Noto project.'},
+{name:'Playfair Display',family:'DM Sans',lang:'Latin',style:'Serif',license:'Free',foundry:'Google Fonts',sample:'Aa Typography',desc:'A high-contrast editorial display style. This sample is for Latin preview only.'},
+{name:'Rounded Note',family:'IBM Plex Sans Thai',lang:'Thai',style:'Rounded',license:'Commercial',foundry:'Demo listing',sample:'สวัสดี น่ารัก',desc:'Illustrative commercial catalogue entry. Not an actual font listing; included to demonstrate the filter UI.'},
+{name:'Editorial Display',family:'Sora',lang:'Korean',style:'Display',license:'Commercial',foundry:'Demo listing',sample:'오늘의 글자',desc:'Illustrative commercial catalogue entry. Not an actual font listing; included to demonstrate the detail view.'},
+{name:'Noto Serif SC',family:'Noto Sans SC',lang:'Chinese',style:'Serif',license:'Free',foundry:'Google',sample:'汉字之美',desc:'Demo card for a serif category; replace with a verified font family and source before launch.'}
+];
+let activeLang='all';
+let saved=new Set();
+try{
+  const stored=JSON.parse(localStorage.getItem("fonora-favourites")||"[]");
+  if(Array.isArray(stored)) saved=new Set(stored.filter(i=>Number.isInteger(i)&&i>=0&&i<fonts.length));
+}catch(_){}
+function persistFavourites(){localStorage.setItem("fonora-favourites",JSON.stringify([...saved]))}
+const grid=document.getElementById('fontGrid');
+function render(){let q=document.getElementById('searchInput').value.trim().toLowerCase(),lic=document.getElementById('licenseFilter').value,sty=document.getElementById('styleFilter').value,sort=document.getElementById('sortFilter').value;let arr=fonts.filter(f=>(activeLang==='all'||f.lang===activeLang)&&(lic==='all'||f.license===lic)&&(sty==='all'||f.style===sty)&&(!q||(f.name+' '+f.lang+' '+f.style+' '+f.foundry+' '+f.sample).toLowerCase().includes(q)));if(sort==='az')arr.sort((a,b)=>a.name.localeCompare(b.name));grid.innerHTML='';if(!arr.length){grid.innerHTML='<div class="empty">No matching typefaces yet. Try another keyword or clear your filters.</div>';return}arr.forEach((f)=>{let i=fonts.indexOf(f),card=document.createElement('article');card.className='fontcard';card.innerHTML=`<div class="cardtop"><span class="tag ${f.license==='Commercial'?'commercial':''}">${f.license}</span><button class="heart ${saved.has(i)?'saved':''}" aria-label="Save ${f.name}">${saved.has(i)?'♥':'♡'}</button></div><div class="sample" style="font-family:'${f.family}',sans-serif">${f.sample}</div><div class="fontname">${f.name}</div><div class="fontmeta"><span>${f.lang} · ${f.style}</span><span>${f.foundry}</span></div><button class="view">View font details ↗</button>`;card.querySelector('.heart').addEventListener('click',()=>{saved.has(i)?saved.delete(i):saved.add(i);persistFavourites();render();if(document.getElementById('favoritesBack').classList.contains('show'))renderFavorites()});card.querySelector('.view').addEventListener('click',()=>openModal(f));grid.appendChild(card)})}
+function openModal(f){document.getElementById('modalName').textContent=f.name;document.getElementById('modalSample').textContent=f.sample;document.getElementById('modalSample').style.fontFamily=`'${f.family}',sans-serif`;document.getElementById('modalInfo').textContent=`${f.lang} · ${f.style} · ${f.license} · ${f.foundry}. ${f.desc}`;document.getElementById('modalBack').classList.add('show')}
+function renderFavorites(){
+  const list=document.getElementById('favoritesList');
+  const items=[...saved].map(i=>fonts[i]).filter(Boolean);
+  if(!items.length){list.innerHTML='<div class="empty">No favourite fonts yet. Use the heart button on a font card.</div>';return}
+  list.innerHTML='';
+  items.forEach(f=>{
+    const i=fonts.indexOf(f),row=document.createElement('div');
+    row.className='favorite-row';
+    row.innerHTML=`<div><strong style="font-family:'${f.family}',sans-serif">${f.name}</strong><small>${f.lang} · ${f.style}</small></div><button type="button" aria-label="Remove ${f.name}">♥</button>`;
+    row.querySelector('button').addEventListener('click',()=>{saved.delete(i);persistFavourites();render();renderFavorites()});
+    row.addEventListener('dblclick',()=>openModal(f));
+    row.querySelector('div').style.cursor='pointer';
+    row.querySelector('div').addEventListener('click',()=>openModal(f));
+    list.appendChild(row);
+  });
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.lang').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeLang=b.dataset.lang;render()}));['searchInput','licenseFilter','styleFilter','sortFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='searchInput'?'input':'change',render));document.getElementById('searchBtn').addEventListener('click',render);document.getElementById('clearFilters').addEventListener('click',e=>{e.preventDefault();activeLang='all';document.getElementById('searchInput').value='';document.getElementById('licenseFilter').value='all';document.getElementById('styleFilter').value='all';document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('active',x.dataset.lang==='all'));render()});document.getElementById('previewText').addEventListener('input',e=>document.getElementById('liveText').textContent=e.target.value||'Type something to preview');document.getElementById('previewFont').addEventListener('change',e=>document.getElementById('liveText').style.fontFamily=`'${e.target.value}',sans-serif`);['modalClose','modalOk'].forEach(id=>document.getElementById(id).addEventListener('click',()=>document.getElementById('modalBack').classList.remove('show')));document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')e.currentTarget.classList.remove('show')});
+document.getElementById('favoritesBtn').addEventListener('click',()=>{renderFavorites();document.getElementById('favoritesBack').classList.add('show')});
+document.getElementById('favoritesClose').addEventListener('click',()=>document.getElementById('favoritesBack').classList.remove('show'));
+document.getElementById('favoritesBack').addEventListener('click',e=>{if(e.target.id==='favoritesBack')e.currentTarget.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modalback.show').forEach(m=>m.classList.remove('show'))});
+document.getElementById('signIn').addEventListener('click',()=>alert('Member accounts and cloud-saved collections are planned for the next development phase.'));
+const translations={
+en:{signin:"Sign in",explore:"Explore",imageFinder:"Image Finder",fontPreview:"Font Preview",features:"Features",imageEyebrow:"IDENTIFY A FONT FROM AN IMAGE",imageTitle:"See a typeface you love?",imageDesc:"Upload an image containing text. FONORA will prepare it for font identification, then let you confirm the characters and writing system.",imageTip:"Tip: use one clear line of text, high contrast, and avoid tilted or blurry images.",uploadTitle:"Drop an image here or browse files",uploadSub:"PNG, JPG, WEBP · one text style per image",prepareImage:"Prepare image ↗"},
+th:{signin:"เข้าสู่ระบบ",explore:"สำรวจฟอนต์",imageFinder:"ค้นหาจากรูปภาพ",fontPreview:"ทดลองฟอนต์",features:"คุณสมบัติ",imageEyebrow:"ค้นหาฟอนต์จากรูปภาพ",imageTitle:"เจอฟอนต์ที่ถูกใจใช่ไหม?",imageDesc:"อัปโหลดภาพที่มีข้อความ เพื่อเตรียมภาพสำหรับขั้นตอนระบุฟอนต์และยืนยันตัวอักษรกับระบบภาษา",imageTip:"แนะนำ: ใช้ข้อความหนึ่งบรรทัดที่คมชัด สีตัดกัน และไม่เอียงหรือเบลอ",uploadTitle:"วางรูปภาพที่นี่ หรือเลือกไฟล์",uploadSub:"PNG, JPG, WEBP · หนึ่งรูปแบบตัวอักษรต่อภาพ",prepareImage:"เตรียมรูปภาพ ↗"},
+ko:{signin:"로그인",explore:"폰트 탐색",imageFinder:"이미지로 찾기",fontPreview:"폰트 미리보기",features:"기능",imageEyebrow:"이미지에서 글꼴 찾기",imageTitle:"마음에 드는 글꼴을 발견했나요?",imageDesc:"텍스트가 포함된 이미지를 업로드하고 문자와 문자 체계를 확인하세요.",imageTip:"팁: 선명하고 대비가 높은 한 줄 텍스트를 사용하세요.",uploadTitle:"이미지를 놓거나 파일 선택",uploadSub:"PNG, JPG, WEBP · 이미지당 하나의 글꼴 스타일",prepareImage:"이미지 준비 ↗"},
+"zh-CN":{signin:"登录",explore:"探索字体",imageFinder:"图片识别字体",fontPreview:"字体预览",features:"功能",imageEyebrow:"通过图片识别字体",imageTitle:"看到喜欢的字体了吗？",imageDesc:"上传包含文字的图片，并确认字符和文字系统。",imageTip:"提示：使用清晰、高对比度的一行文字。",uploadTitle:"拖放图片或浏览文件",uploadSub:"PNG、JPG、WEBP · 每张图片一种字体样式",prepareImage:"准备图片 ↗"},
+"zh-TW":{signin:"登入",explore:"探索字體",imageFinder:"圖片辨識字體",fontPreview:"字體預覽",features:"功能",imageEyebrow:"透過圖片辨識字體",imageTitle:"看到喜歡的字體了嗎？",imageDesc:"上傳包含文字的圖片，並確認字元與文字系統。",imageTip:"提示：使用清晰、高對比的一行文字。",uploadTitle:"拖放圖片或瀏覽檔案",uploadSub:"PNG、JPG、WEBP · 每張圖片一種字體樣式",prepareImage:"準備圖片 ↗"}};
+function setLanguage(lang){const d=translations[lang]||translations.en;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{if(d[el.dataset.i18n])el.textContent=d[el.dataset.i18n]});localStorage.setItem("fonora-language",lang)}
+const langSelect=document.getElementById("uiLanguage");langSelect.value=(localStorage.getItem("fonora-language")||"en").replace("zh-TW","zh-CN");setLanguage(langSelect.value);langSelect.addEventListener("change",e=>setLanguage(e.target.value));
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("fonora-theme",t);document.getElementById("themeBtn").textContent=t==="dark"?"☾":"☼"}
+setTheme(localStorage.getItem("fonora-theme")||"light");document.getElementById("themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+let uploadedImage=null;const fileInput=document.getElementById("fontImage"),zone=document.getElementById("uploadZone"),imgPreview=document.getElementById("imagePreview"),status=document.getElementById("finderStatus");
+function loadImage(file){if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)){status.textContent="Please choose PNG, JPG or WEBP.";return}if(file.size>12*1024*1024){status.textContent="Please use an image under 12 MB.";return}uploadedImage=file;const r=new FileReader();r.onload=()=>{imgPreview.src=r.result;imgPreview.hidden=false;document.getElementById("uploadIcon").hidden=true;zone.querySelector("strong").hidden=true;zone.querySelector("small").hidden=true;document.getElementById("imageActions").classList.add("show");status.textContent="Image loaded. Enter the visible characters and choose a writing system."};r.readAsDataURL(file)}
+fileInput.addEventListener("change",e=>loadImage(e.target.files[0]));
+document.getElementById("changeImage").addEventListener("click",()=>fileInput.click());
+document.getElementById("removeImage").addEventListener("click",()=>{
+  uploadedImage=null;fileInput.value="";imgPreview.removeAttribute("src");imgPreview.hidden=true;
+  document.getElementById("uploadIcon").hidden=false;zone.querySelector("strong").hidden=false;zone.querySelector("small").hidden=false;
+  document.getElementById("imageActions").classList.remove("show");document.getElementById("matchedFonts").hidden=true;
+  status.textContent="Image removed.";
+});
+["dragenter","dragover"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add("dragover")}));
+["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove("dragover")}));
+zone.addEventListener("drop",e=>loadImage(e.dataTransfer.files[0]));
+document.getElementById("detectedText").placeholder="Type the characters you can read (optional)";
+document.getElementById("prepareImage").addEventListener("click",()=>{
+  if(!uploadedImage){status.textContent="Please upload an image first.";return}
+  const chars=document.getElementById("detectedText").value.trim();
+  let script=document.getElementById("imageScript").value;
+  if(script==="auto"){
+    if(!chars)script="Language not set";
+    else if(/[ก-๙]/.test(chars))script="Thai";
+    else if(/[가-힣]/.test(chars))script="Korean";
+    else if(/[ぁ-ヿ]/.test(chars))script="Japanese"; // เช็กคานะก่อนคันจิ
+    else if(/[\u4e00-\u9fff]/.test(chars))script="Chinese";
+    else script="Latin";
+  }
+  const candidates=fonts.filter(f=>f.lang===script).slice(0,3);
+  if(!candidates.length) candidates.push(...fonts.filter(f=>f.lang==="Latin").slice(0,3));
+  activeLang=script;
+  document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('active',x.dataset.lang===script));
+  render();
+  const matches=document.getElementById("matchedFonts");
+  matches.hidden=false;matches.innerHTML="";
+  candidates.forEach(f=>{
+    const b=document.createElement("button");b.type="button";b.className="matched-font";
+    b.innerHTML=`<strong style="font-family:'${f.family}',sans-serif">${f.name}</strong><span>${f.lang} · ${f.style}</span>`;
+    b.addEventListener("click",()=>openModal(f));matches.appendChild(b);
+  });
+  status.textContent=`Image prepared · ${script} · ${chars?chars.length+" characters":"No text entered"}. AI matching is not connected; these are closest candidates by script. Review them below or edit the text and writing system.`;
+});
+render();
+</script>
+<script src="lang/th.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/zh-CN.js"></script>
+<script src="i18n.js"></script>
+</body></html>
